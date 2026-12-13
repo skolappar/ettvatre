@@ -42,7 +42,7 @@ Live: https://ettvatre.shipholm.dev
 | --- | --- |
 | `index.html` | hela skalet (canvas, manifest, service worker, röstscripten) |
 | `app.js` | spelet: bana, figurer, ramsan, ritning, inmatning, testkrok `window.__rt` |
-| `kotten.js` | figuren Kotten (KOTTEN.draw / KOTTEN.drawAtFeet), kopierad från `spel/gummisnodd/` |
+| `kotten.js` + `kotten/` | Skolappars officiella Kotten (SVG-filerna), ritad på canvas med KOTTEN.drawAtFeet |
 | `sma-ljud.js` | tyst pet när ett tryck inte låter något annat |
 | `ljud/roster.txt` | meningarna appen säger (15 rader) |
 | `ljud/ettvatre-NN.mp3` | röstfilerna från Shipholms `speak` (röst `omni`, fart 0,9) |

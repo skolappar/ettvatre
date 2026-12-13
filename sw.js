@@ -1,8 +1,10 @@
 /* Offline efter första besöket. Bumpa CACHE när något i appen ändras. */
-var CACHE = 'kotten-ettvatre-v6';
+var CACHE = 'kotten-ettvatre-v7';
 var ASSETS = [
   './', './index.html', './app.js', './kotten.js', './sma-ljud.js',
   './manifest.webmanifest', './larare.html',
+  './kotten/hej-utan.svg', './kotten/sover-utan.svg', './kotten/granskar.svg',
+  './kotten/godkand-utan.svg', './kotten/forsok.svg', './kotten/jublar-utan.svg',
   './icon-180.png', './icon-512.png', './delningsbild.png',
   './ljud/lines.js', './ljud/rosten.js',
   './ljud/ettvatre-01.mp3', './ljud/ettvatre-02.mp3', './ljud/ettvatre-03.mp3',

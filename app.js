@@ -107,7 +107,7 @@
       L.kott = { x: W * 0.74, y: H * 0.34 };
       L.fs = Math.max(30, Math.min(W * 0.17, 60));
     }
-    L.ks = Math.min(W, H) * 0.26;
+    L.ks = Math.min(130, Math.min(W, H) * 0.26);   /* Kotten: a clear size, never bigger than the scene needs */
     L.stjR = Math.max(11, Math.min(W, H) * 0.028);
     L.mid = { x: W / 2, y: H * 0.52 };
     L.spel = { x: W / 2, y: H * 0.56, r: Math.max(46, Math.min(W, H) * 0.075) };
@@ -331,26 +331,25 @@
   }
 
   /* ---------- Kotten ---------- */
-  function arAnsikte(o) {
-    return (o.t === 'e' && (Math.abs(o.cy - 71) < 7 || Math.abs(o.cy - 86) < 4)) ||
-           (o.t === 'c' && o.f === '#fff' && o.cy > 55 && o.cy < 90) ||
-           (o.t === 'p' && (o.f === '#e6bb85' || o.f === '#d9657a' || o.s === '#1c1408'));
+  /* The official Kotten (kotten/<mood>.svg, drawn by kotten.js) – never a home-drawn one.
+     The turn is a squash, not a mirror: eyes shut while counting, the magnifier when Kotten
+     looks, pleased when everyone froze, try again when someone moved. */
+  var KOTTE_LAGEN = ['hej-utan', 'sover-utan', 'granskar', 'godkand-utan', 'forsok', 'jublar-utan'];
+  if (window.KOTTEN && KOTTEN.preload) KOTTE_LAGEN.forEach(function (m) { KOTTEN.preload(m); });
+  function kottLage(bak) {
+    if (G.fas === 'fest') return 'jublar-utan';
+    if (G.fas === 'fangad') return 'forsok';
+    if (G.fas === 'fryst') return 'godkand-utan';
+    if (bak) return 'granskar';
+    if (G.fas === 'go') return 'sover-utan';
+    return 'hej-utan';
   }
   function kotten(x, y, w, bak, spegel) {
     if (!window.KOTTEN) return;
     ctx.save();
     ctx.translate(x, y);
-    if (spegel !== undefined && Math.abs(spegel) > 0.02) ctx.scale(spegel, 1);
-    if (bak) {
-      var ops = KOTTEN.ops, orig = ops.slice(), i;
-      ops.length = 0;
-      for (i = 0; i < orig.length; i++) if (!arAnsikte(orig[i])) ops.push(orig[i]);
-      KOTTEN.drawAtFeet(ctx, 0, 0, w);
-      ops.length = 0;
-      for (i = 0; i < orig.length; i++) ops.push(orig[i]);
-    } else {
-      KOTTEN.drawAtFeet(ctx, 0, 0, w);
-    }
+    if (spegel !== undefined) ctx.scale(Math.max(0.04, Math.abs(spegel)), 1);
+    KOTTEN.drawAtFeet(ctx, 0, 0, w, { mood: kottLage(bak) });
     ctx.restore();
   }
 
@@ -652,9 +651,6 @@
     ctx.fillStyle = 'rgba(60,80,40,.16)';
     ctx.beginPath(); ctx.ellipse(L.kott.x, L.kott.y + 3, L.ks * 0.30, L.ks * 0.075, 0, 0, 6.3); ctx.fill();
     kotten(L.kott.x, L.kott.y, L.ks, bak, sx);
-    if (G.fas === 'fest') {
-      kotten(L.kott.x + L.ks * 0.95, L.kott.y + 2, L.ks * 0.85, false, undefined);
-    }
 
     hud(tid);
     partiklarRita();
