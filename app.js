@@ -485,7 +485,7 @@
     if (G.klocka || G.fas !== 'go') return;
     G.klocka = true;
     G.pVidRop = G.p;                                  /* rundans startläge */
-    var n = 2 + ((Math.random() * 3) | 0);           /* 2–4 ord */
+    var n = 2 + ((Math.random() * 2) | 0);           /* 2–3 ord (there are three: a fourth was silent) */
     var ord = ['ett', 'två', 'tre'];
     var t = 0.6;
     for (var i = 0; i < n; i++) {
@@ -665,10 +665,13 @@
     if (G.fas === 'intro') {
       ctx.fillStyle = 'rgba(255,252,244,.72)';
       rr(W * 0.06, H * 0.30, W * 0.88, H * 0.30, 26); ctx.fill();
+      var rodY = H * 0.375 + Math.min(W * 0.10, H * 0.065), rodS = Math.min(W * 0.095, H * 0.062);
       txt('Ett, två, tre –', W / 2, H * 0.375, Math.min(W * 0.085, H * 0.055), '#5a4a35');
-      txt('rött ljus!', W / 2, H * 0.375 + Math.min(W * 0.10, H * 0.065), Math.min(W * 0.095, H * 0.062), K.rod);
-      startRuta = vidareKnapp(L.spel.x, L.spel.y + H * 0.06, tid, 'play', K.gron, L.spel.r);
-      kapell('Tryck för att leka', W / 2, L.spel.y + H * 0.06 + L.spel.r * 3.1, Math.min(W, H) * 0.042, K.hud);
+      txt('rött ljus!', W / 2, rodY, rodS, K.rod);
+      // the button (drawn 2.2 r wide, breathing 3.5 %) starts below the words, never on them
+      var spelY = Math.max(L.spel.y + H * 0.06, rodY + rodS * 0.6 + L.spel.r * 2.3 + 8);
+      startRuta = vidareKnapp(L.spel.x, spelY, tid, 'play', K.gron, L.spel.r);
+      kapell('Tryck för att leka', W / 2, spelY + L.spel.r * 3.1, Math.min(W, H) * 0.042, K.hud);
     }
 
     /* hjälpande ring */
